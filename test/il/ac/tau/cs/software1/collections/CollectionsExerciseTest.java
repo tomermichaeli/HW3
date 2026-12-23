@@ -47,6 +47,15 @@ class CollectionsExerciseTest {
         assertEquals(Map.of('x', 3, 'y', 1), CollectionsExercise.processDicts(mapsList));
     }
 
+    @Test
+    void q14_processDictsKeepsKeysMappedOnlyToEmptySets() {
+        List<Map<Character, Set<String>>> mapsList = List.of(
+                Map.of('z', Set.of(), 'x', Set.of("a")),
+                Map.of('z', Set.of(), 'x', Set.of("b")));
+
+        assertEquals(Map.of('z', 0, 'x', 1), CollectionsExercise.processDicts(mapsList));
+    }
+
     // ----------------------------------------------------------- Question 15
 
     @Test
